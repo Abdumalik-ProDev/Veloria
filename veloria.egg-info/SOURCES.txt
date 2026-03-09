@@ -1,0 +1,12 @@
+LICENSE
+README.md
+contracts.py
+main.py
+pyproject.toml
+app/contracts.py
+veloria.egg-info/PKG-INFO
+veloria.egg-info/SOURCES.txt
+veloria.egg-info/dependency_links.txt
+veloria.egg-info/entry_points.txt
+veloria.egg-info/requires.txt
+veloria.egg-info/top_level.txt

@@ -1,0 +1,52 @@
+services:
+  veloria-core:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: veloria-core
+    env_file:
+      - .env
+    command: ["python", "main.py", "api", "--host", "0.0.0.0", "--port", "8001"]
+    ports:
+      - "8001:8001"
+    depends_on:
+      - redis
+      - vector-db
+      - ollama
+  veloria-worker:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: veloria-worker
+    env_file:
+      - .env
+    command: ["celery", "-A", "app.queue.task_queue:celery_app", "worker", "--loglevel=info", "--concurrency=${CELERY_WORKER_CONCURRENCY:-4}"]
+    depends_on:
+      - redis
+      - vector-db
+      - ollama
+  redis:
+    image: redis:7-alpine
+    container_name: veloria-redis
+    ports:
+      - "6379:6379"
+
+  vector-db:
+    image: chromadb/chroma:latest
+    container_name: veloria-chroma
+    ports:
+      - "8000:8000"
+    volumes:
+      - chroma_data:/chroma/chroma
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: veloria-ollama
+    ports:
+      - "${OLLAMA_HOST_PORT:-11435}:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+
+volumes:
+  chroma_data:
+  ollama_data:

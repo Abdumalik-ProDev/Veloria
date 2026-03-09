@@ -1,0 +1,32 @@
+[project]
+name = "veloria"
+version = "1.0.0"
+description = "Veloria v1 local autonomous AI engineering platform"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115.0",
+  "uvicorn>=0.34.0",
+  "chromadb>=1.5.4",
+  "redis>=7.3.0",
+  "celery>=5.4.0",
+  "gitpython>=3.1.0",
+  "pydantic>=2.9.0",
+  "httpx>=0.28.0",
+  "pytest>=9.0.2"
+]
+
+[project.scripts]
+veloria = "main:main"
+
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["app"]
+py-modules = ["main", "contracts"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["app/tests"]

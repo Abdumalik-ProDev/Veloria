@@ -1,0 +1,2 @@
+[console_scripts]
+veloria = main:main
